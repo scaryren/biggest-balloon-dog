@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Balloon dog math</title>
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Relief:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body { max-width: 620px; margin: 30px auto; padding: 0 15px; font-family: "Comic Sans MS", "Comic Relief", cursive; font-size: 18px; line-height: 1.5; }
+        h1 { font-size: 34px; margin-bottom: 5px; }
+        h2 { font-size: 22px; margin-top: 30px; }
+        input[type=range] { width: 100%; accent-color: hotpink; }
+        span { font-weight: bold; }
+        summary { cursor: pointer; text-decoration: underline; }
+        #bubbles { white-space: nowrap; }
+        .bubble { display: inline-block; vertical-align: middle; box-sizing: border-box; height: 10px; border-radius: 5px; border-right: 1px solid white; }
+        .floppy {display: inline-block; vertical-align: middle; height: 2px; background: pink; }
+        .bar { height: 20px; border-radius: 10px; margin: 4px 0; }
+    </style>
+</head> 
+<body>
+    <h1>Balloon dog math</h1>
+    <p>What is the biggest balloon dog you can make from a single 260 balloon? </p>
+    <p>A 260 balloon, which are those long balloons that are used for balloon animals, are 60 inches long. 3 of those inches are usually left uninflated at the end so that the air has room to travel when twisting the balloons. Because of thise, we're left with 57 inches of balloon to work with.</p>
+    <p>A dog is made of 9 bubbles, which are its nose, 2 ears, neck, 2 front legs, body, and 2 back legs. The rest of the ballon is used as the tail.</p>
+
+    <input type="range" id="legInput" min="1" max="10" value="3" step="0.5">
+    <p>Leg length: <span id="legText">3</span> inches</p>
+    <p>Dog uses: <span id="usedText">23.5</span> inches</p>
+
+    <p>Length of balloon (57 inches):</p>
+    <div class="bar" style="width: 285px; background: lightblue"></div>
+    <p>REquired balloon length:</p>
+    <div class="bar" id="needBar" style="background: hotpink"></div>
+
+    <p>Bubbles:</p>
+    <div id="bubbles"></div>
+
+    <h2 id="verdict">It fits!</h2>
+
+    <h2>Answer</h2>
+    <details>
+        <summary>Show me</summary>
+        <p>The dog uses ~7.8 times the leg length. Between ~7 and 7.5 inches, the balloon stops fitting. The exact point is 57/7.84, which amounts to about 7.3 inches</p>
+    </details>
+
+    <script>
+    const legInput = document.getElementById("legInput");
+    const legText = document.getElementById("legText");
+    const usedText = document.getElementById("usedText");
+    const needBar = document.getElementById("needBar");
+    const bubbles = document.getElementById("bubbles");
+    const verdict = document.getElementById("verdict");
+    const usable = 57;
+
+    const sizes = [0.5, 0.67, 0.67, 0.67, 1 ,1, 1.33, 1, 1]; 
+
+    function update() {
+        const leg = legInput.value;
+        let used = 0;
+        let html = "";
+        for (const size of sizes) {
+            const length = size * leg;
+            used = used + length;
+            const color = used <= usable ? "hotpink" : "lightgray";
+            html += '<div class="bubble" style="width: ' + length * 5 + 'px; background:' + color + '"></div>';
+        }
+        legText.textContent = leg;
+        usedText.textContent = Math.round(used * 10) / 10;
+        needBar.style.width = used * 5 + "px";
+        bubbles.innerHTML = html;
+        verdict.textContent = used <= usable ? "It fits!!" : "Out of balloon... :(";
+    }
+
+    legInput.addEventListener("input", update);
+    update();
+    </script>
+</body>   
+</html>
